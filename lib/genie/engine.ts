@@ -1,6 +1,6 @@
 import { connectInProcess } from "../mcp/inprocess";
 import type { User } from "../types";
-import { runAgent } from "./agent";
+import { finishTurn, runAgent } from "./agent";
 import { interpret } from "./interpret";
 import { llmConfig } from "./llm";
 import { runPlanner } from "./planner";
@@ -71,12 +71,16 @@ export async function runTurn(
           // Only a coarse reason leaves the server; the provider's own error text stays in the logs.
           const status = /responded (\d{3})/.exec(String(e?.message ?? ""))?.[1];
           fallback = status ? `provider_http_${status}` : "provider_unreachable";
-          if (turn.toolCalls === 0 && !turn.text) {
+          if (!turn.cartMutated && !turn.placedOrder) {
+            // Nothing has changed yet (the model had only looked things up): the planner redoes the whole request.
             engine = "planner";
             emit({ type: "status", text: "The language model is unavailable, so I'm using my built-in planner." });
+            if (turn.text.trim()) turn.say("\n\n");
             await runPlanner(turn);
-          } else {
-            turn.say(`${turn.text ? "\n\n" : ""}I lost my connection halfway through. Nothing was ordered. Your cart shows exactly where things stand.`);
+          } else if (!turn.placedOrder) {
+            // The model already changed the cart: finish in code with a preview instead of leaving the user hanging.
+            emit({ type: "status", text: "The language model dropped out, so I finished this step myself." });
+            await finishTurn(turn);
           }
         }
       } else {

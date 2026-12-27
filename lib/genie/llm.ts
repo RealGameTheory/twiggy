@@ -95,6 +95,14 @@ export async function streamChat(
 
   let res = await request(true);
   if (res.status === 400) res = await request(false); // a provider that does not know stream_options
+  if (res.status === 429) {
+    // Free tiers throttle per minute. A short wait is worth one retry; a long one is the planner's job.
+    const wait = Number(res.headers.get("retry-after"));
+    if (Number.isFinite(wait) && wait > 0 && wait <= 6) {
+      await new Promise((r) => setTimeout(r, wait * 1000 + 250));
+      res = await request(true);
+    }
+  }
   if (!res.ok || !res.body) {
     const detail = (await res.text().catch(() => "")).slice(0, 300);
     throw new Error(`LLM ${cfg.provider} responded ${res.status}: ${detail}`);

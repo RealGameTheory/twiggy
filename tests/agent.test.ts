@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { newUser } from "./helpers";
 import { freshState, runTurn } from "@/lib/genie/engine";
 
-type Step = (messages: any[], tools: any[]) => { text?: string; calls?: { name: string; args: unknown }[] };
+type Step = (messages: any[], tools: any[]) => { text?: string; calls?: { name: string; args: unknown }[]; status?: number };
 let script: Step[] = [];
 let seenTools: string[][] = [];
 let server: http.Server;
@@ -23,6 +23,10 @@ beforeAll(async () => {
       const { messages, tools } = JSON.parse(body);
       seenTools.push((tools ?? []).map((t: any) => t.function.name));
       const step = script.shift()?.(messages, tools ?? []) ?? { text: "done" };
+      if (step.status) {
+        res.writeHead(step.status, { "content-type": "application/json" });
+        return res.end(JSON.stringify({ error: { message: "Rate limit reached for model. secret-detail" } }));
+      }
       res.writeHead(200, { "content-type": "text/event-stream" });
       const send = (delta: unknown) => res.write(`data: ${JSON.stringify({ choices: [{ delta }] })}\n\n`);
       for (const word of (step.text ?? "").split(/(?<= )/)) if (word) send({ content: word });
@@ -124,6 +128,29 @@ describe("LLM agent loop", () => {
     expect(r.tools).toEqual(["add_to_cart!"]);
     expect(r.turn.trace[0].summary).toMatch(/ALLERGEN_BLOCKED/);
     expect((await mcp.call("view_cart")).data.cart.items).toHaveLength(0);
+  });
+
+  it("when the model is rate-limited after only looking things up, the planner redoes the request", async () => {
+    const { user } = await newUser({ diet: "veg" });
+    script = [() => ({ calls: [{ name: "search_dishes", args: { query: "masala dosa" } }] }), () => ({ status: 429 })];
+    const r = await chat(user)("a masala dosa please");
+    expect(r.metrics.llm_fallback).toBe("provider_http_429");
+    expect(r.events.some((e) => e.type === "preview")).toBe(true);
+    expect(r.text).not.toMatch(/lost my connection|secret-detail/);
+    expect(r.text).toMatch(/yes/i);
+  });
+
+  it("when the model is rate-limited after changing the cart, code finishes with a preview", async () => {
+    const { user, mcp } = await newUser({ diet: "veg" });
+    const dish = (await mcp.call("search_dishes", { query: "masala dosa" })).data.dishes[0];
+    script = [() => ({ calls: [{ name: "add_to_cart", args: { dish_id: dish.id } }] }), () => ({ status: 429 })];
+    const r = await chat(user)("a masala dosa please");
+    expect(r.tools).toEqual(["add_to_cart", "preview_order"]);
+    expect(r.events.some((e) => e.type === "preview")).toBe(true);
+    expect(r.text).toMatch(/Say \*\*yes\*\*/);
+    expect(r.text).not.toMatch(/lost my connection|secret-detail/);
+    // Nothing was ordered: the preview still needs the user's yes.
+    expect((await mcp.call("track_order")).ok).toBe(false);
   });
 
   it("falls back to the built-in planner when the model is unreachable", async () => {

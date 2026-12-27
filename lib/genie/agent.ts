@@ -78,14 +78,25 @@ export async function runAgent(turn: Turn, cfg: LlmConfig, usage: { input: numbe
       }
       const out = await turn.call(c.name, args);
       const body = out.ok ? out.data : { error: out.error };
-      messages.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(body).slice(0, 7000) });
+      messages.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(body).slice(0, 4500) });
     }
   }
 
-  // Code, not prompt: a turn that changed the cart always ends with a preview on screen.
+  await finishTurn(turn);
+}
+
+/**
+ * Code, not prompt: a turn that changed the cart always ends with a preview on screen.
+ * Also used when the model drops out mid-turn (rate limit, outage) after it already changed the cart.
+ */
+export async function finishTurn(turn: Turn) {
   if (turn.cartMutated && !turn.previewed && turn.cart?.items?.length && !turn.placedOrder) {
     const pv = await turn.call("preview_order");
-    if (pv.ok && !/\?\s*$/.test(turn.text.trim())) turn.say(`${turn.text ? "\n\n" : ""}Here's your cart. Say **yes** to place the order, or tell me what to change.`);
+    if (pv.ok && !/\?\s*$/.test(turn.text.trim())) {
+      const lines = (turn.cart?.items ?? []).map((i: any) => `${i.quantity} × ${i.name}`).join(", ");
+      const lead = turn.text.trim() ? "\n\n" : lines ? `Your cart now has ${lines}, total **₹${Number(turn.cart.total).toLocaleString("en-IN")}**.\n\n` : "";
+      turn.say(`${lead}Say **yes** to place the order, or tell me what to change.`);
+    }
   }
   if (!turn.text.trim()) turn.say(turn.previewed ? "Here's your cart. Say **yes** to place the order, or tell me what to change." : "Done.");
 }

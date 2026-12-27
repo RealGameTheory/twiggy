@@ -181,7 +181,7 @@ The first run scored 38/40. What failed and what changed is in [ARCHITECTURE.md]
 npm test
 ```
 
-66 tests: catalogue and ETA, every guardrail, the confirmation id (missing, invented, reused, expired, stale cart, another user's), the ₹2,000 and budget double-check, the full lifecycle on the simulator clock, the `/mcp` HTTP endpoint including auth and schema validation, Genie's ask-versus-act decisions and multi-turn edits, the LLM loop against a scripted model that misbehaves, and security checks (cross-site requests, login throttling, per-user isolation, oversized bodies, session revocation), hidden-test style traps over `/mcp` (allergen, budget, injected text, alternate argument names) and group orders.
+68 tests: catalogue and ETA, every guardrail, the confirmation id (missing, invented, reused, expired, stale cart, another user's), the ₹2,000 and budget double-check, the full lifecycle on the simulator clock, the `/mcp` HTTP endpoint including auth and schema validation, Genie's ask-versus-act decisions and multi-turn edits, the LLM loop against a scripted model that misbehaves, and security checks (cross-site requests, login throttling, per-user isolation, oversized bodies, session revocation), hidden-test style traps over `/mcp` (allergen, budget, injected text, alternate argument names) and group orders.
 
 ## What is and is not built
 

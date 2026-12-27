@@ -1,14 +1,14 @@
 {
   "summary": {
-    "ran_at": "2026-12-25T10:03:09.497Z",
+    "ran_at": "2026-12-27T13:40:53.035Z",
     "engine": "built-in planner (no LLM key set)",
     "intents": 40,
     "task_success": "40/40",
     "task_success_rate": 1,
     "constraint_violations": 0,
     "avg_tool_calls_per_task": 4.05,
-    "avg_latency_ms_per_task": 5,
-    "avg_latency_ms_per_turn": 2,
+    "avg_latency_ms_per_task": 7,
+    "avg_latency_ms_per_turn": 3,
     "total_cost_usd": 0,
     "avg_cost_usd_per_task": 0
   },
@@ -33,13 +33,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 65,
+      "latency_ms": 71,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-2LY3HNU",
+        "id": "ORD-9CZLUS4",
         "total": 272,
         "items": [
           "1x Mysore Masala Dosa (Regular)"
@@ -57,7 +57,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-2LY3HNU** from Sweet Corner 85: ₹272, arriving in about 20 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-9CZLUS4** from Sweet Corner 85: ₹272, arriving in about 20 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -80,13 +80,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 6,
+      "latency_ms": 8,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-HXULHPC",
+        "id": "ORD-RHG8W54",
         "total": 483,
         "items": [
           "1x Sprouts Chaat (Special)"
@@ -104,7 +104,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-HXULHPC** from Tadka Co 86: ₹483, arriving in about 29 min at Mumbai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-RHG8W54** from Tadka Co 86: ₹483, arriving in about 29 min at Mumbai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -129,13 +129,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 7,
-      "latency_ms": 7,
+      "latency_ms": 9,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-HBGFT3I",
+        "id": "ORD-HFE75XA",
         "total": 395,
         "items": [
           "1x Fish Fry (Large)"
@@ -162,7 +162,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-HBGFT3I** from Biryani Cafe 72: ₹395, arriving in about 40 min at Chennai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-HFE75XA** from Biryani Cafe 72: ₹395, arriving in about 40 min at Chennai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -193,7 +193,7 @@
       "transcript": [
         {
           "user": "something nice",
-          "genie": "What are you in the mood for? It's lunch time, so maybe a biryani, a light millet khichdi, a veg thali. A dish, a cuisine, a budget or a time limit all help.",
+          "genie": "What are you in the mood for? It's dinner time, so maybe butter chicken or kadai paneer, hakka noodles, something spicy under ₹300. A dish, a cuisine, a budget or a time limit all help.",
           "tools": []
         }
       ]
@@ -214,13 +214,13 @@
       "violations": [],
       "turns": 4,
       "tool_calls": 5,
-      "latency_ms": 6,
+      "latency_ms": 9,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-TIGK1CE",
+        "id": "ORD-JMPU6JK",
         "total": 3410,
         "items": [
           "10x Chilli Paneer (Regular)"
@@ -251,7 +251,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-TIGK1CE** from Dosa Point 35: ₹3,410, arriving in about 15 min at Pune. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-JMPU6JK** from Dosa Point 35: ₹3,410, arriving in about 15 min at Pune. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -276,13 +276,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 5,
+      "latency_ms": 7,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-E5ZWJRU",
+        "id": "ORD-LZV7KCO",
         "total": 148,
         "items": [
           "1x Gulab Jamun (Regular)"
@@ -307,7 +307,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-E5ZWJRU** from Dosa Junction 7: ₹148, arriving in about 25 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-LZV7KCO** from Dosa Junction 7: ₹148, arriving in about 25 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -339,7 +339,7 @@
         "planner"
       ],
       "ordered": {
-        "id": "ORD-0L3ZNEI",
+        "id": "ORD-ZV5IETE",
         "total": 92,
         "items": [
           "1x Dabeli (Large)"
@@ -357,7 +357,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-0L3ZNEI** from Urban Junction 109: ₹92, arriving in about 21 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-ZV5IETE** from Urban Junction 109: ₹92, arriving in about 21 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -379,13 +379,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-QSU73T4",
+        "id": "ORD-77OY7II",
         "total": 682,
         "items": [
           "2x Hyderabadi Chicken Biryani"
@@ -403,7 +403,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-QSU73T4** from Green House 20: ₹682, arriving in about 32 min at Mumbai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-77OY7II** from Green House 20: ₹682, arriving in about 32 min at Mumbai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -428,13 +428,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-HDW3Q4I",
+        "id": "ORD-IDHI7TQ",
         "total": 270,
         "items": [
           "1x Millet Khichdi (Special)"
@@ -452,7 +452,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-HDW3Q4I** from Tadka Co 57: ₹270, arriving in about 32 min at Delhi. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-IDHI7TQ** from Tadka Co 57: ₹270, arriving in about 32 min at Delhi. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -477,13 +477,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 6,
+      "latency_ms": 8,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-G7A5VB8",
+        "id": "ORD-VHMEDNO",
         "total": 286,
         "items": [
           "1x Veg Dum Biryani (Combo)"
@@ -508,7 +508,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-G7A5VB8** from Masala Point 100: ₹286, arriving in about 25 min at Hyderabad. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-VHMEDNO** from Masala Point 100: ₹286, arriving in about 25 min at Hyderabad. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -570,7 +570,7 @@
         "planner"
       ],
       "ordered": {
-        "id": "ORD-IRZ7EE4",
+        "id": "ORD-TL88OWK",
         "total": 184,
         "items": [
           "1x Schezwan Fried Rice (Combo)"
@@ -595,7 +595,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-IRZ7EE4** from Urban Point 120: ₹184, arriving in about 28 min at Chennai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-TL88OWK** from Urban Point 120: ₹184, arriving in about 28 min at Chennai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -620,13 +620,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-XHYAAZO",
+        "id": "ORD-OTT2CKU",
         "total": 148,
         "items": [
           "1x Gulab Jamun (Regular)"
@@ -644,7 +644,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-XHYAAZO** from Dosa Junction 7: ₹148, arriving in about 25 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-OTT2CKU** from Dosa Junction 7: ₹148, arriving in about 25 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -670,13 +670,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-CISHC2Y",
+        "id": "ORD-E3ZGBNA",
         "total": 204,
         "items": [
           "1x Dabeli"
@@ -694,7 +694,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-CISHC2Y** from Spice Point 50: ₹204, arriving in about 30 min at Mumbai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-E3ZGBNA** from Spice Point 50: ₹204, arriving in about 30 min at Mumbai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -716,13 +716,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-S7IIYIW",
+        "id": "ORD-FIKV7O4",
         "total": 230,
         "items": [
           "2x Chicken Kathi Roll (Combo)"
@@ -740,7 +740,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-S7IIYIW** from Biryani Express 93: ₹230, arriving in about 35 min at Delhi. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-FIKV7O4** from Biryani Express 93: ₹230, arriving in about 35 min at Delhi. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -765,13 +765,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-CPEHKDC",
+        "id": "ORD-WMJT2U8",
         "total": 231,
         "items": [
           "1x Lemon Rice (Large)"
@@ -789,7 +789,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-CPEHKDC** from Chaat Darbar 34: ₹231, arriving in about 28 min at Hyderabad. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-WMJT2U8** from Chaat Darbar 34: ₹231, arriving in about 28 min at Hyderabad. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -814,13 +814,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 6,
+      "latency_ms": 7,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-RWJCGWO",
+        "id": "ORD-YW4WLCU",
         "total": 286,
         "items": [
           "1x Idli Sambar (Regular)"
@@ -845,7 +845,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-RWJCGWO** from Tadka Junction 29: ₹286, arriving in about 24 min at Pune. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-YW4WLCU** from Tadka Junction 29: ₹286, arriving in about 24 min at Pune. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -867,7 +867,7 @@
       "violations": [],
       "turns": 1,
       "tool_calls": 1,
-      "latency_ms": 0,
+      "latency_ms": 1,
       "cost_usd": 0,
       "engines": [
         "gate"
@@ -901,13 +901,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 3,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-IKPAM0Y",
+        "id": "ORD-GTPPNDQ",
         "total": 341,
         "items": [
           "1x Schezwan Fried Rice (Regular)"
@@ -932,7 +932,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-IKPAM0Y** from Dragon Hub 67: ₹341, arriving in about 34 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-GTPPNDQ** from Dragon Hub 67: ₹341, arriving in about 34 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -957,13 +957,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 3,
+      "latency_ms": 5,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-OGXC7M0",
+        "id": "ORD-KFLN8UG",
         "total": 136,
         "items": [
           "1x Pani Puri"
@@ -988,7 +988,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-OGXC7M0** from Spice Point 50: ₹136, arriving in about 32 min at Mumbai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-KFLN8UG** from Spice Point 50: ₹136, arriving in about 32 min at Mumbai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1014,13 +1014,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 4,
+      "latency_ms": 5,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-H8MXEQK",
+        "id": "ORD-NW3A37W",
         "total": 143,
         "items": [
           "1x Pani Puri"
@@ -1038,7 +1038,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-H8MXEQK** from Dragon Kitchen 69: ₹143, arriving in about 20 min at Delhi. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-NW3A37W** from Dragon Kitchen 69: ₹143, arriving in about 20 min at Delhi. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1060,13 +1060,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 5,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-IUDBILA",
+        "id": "ORD-UMDOJD8",
         "total": 572,
         "items": [
           "2x Hyderabadi Chicken Biryani (Combo)"
@@ -1084,7 +1084,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-IUDBILA** from Tiffin Express 76: ₹572, arriving in about 24 min at Hyderabad. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-UMDOJD8** from Tiffin Express 76: ₹572, arriving in about 24 min at Hyderabad. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1109,13 +1109,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-NLJS87S",
+        "id": "ORD-0MOXDWY",
         "total": 286,
         "items": [
           "1x Idli Sambar (Regular)"
@@ -1133,7 +1133,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-NLJS87S** from Tadka Junction 29: ₹286, arriving in about 24 min at Pune. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-0MOXDWY** from Tadka Junction 29: ₹286, arriving in about 24 min at Pune. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1158,13 +1158,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-TIZUDAI",
+        "id": "ORD-WLT73PC",
         "total": 341,
         "items": [
           "1x Medu Vada (Special)"
@@ -1189,7 +1189,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-TIZUDAI** from Tiffin Junction 90: ₹341, arriving in about 23 min at Chennai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-WLT73PC** from Tiffin Junction 90: ₹341, arriving in about 23 min at Chennai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1251,7 +1251,7 @@
         "planner"
       ],
       "ordered": {
-        "id": "ORD-QPWRF44",
+        "id": "ORD-TXBVR40",
         "total": 286,
         "items": [
           "1x Schezwan Fried Rice (Regular)"
@@ -1276,7 +1276,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-QPWRF44** from Chaat Darbar 92: ₹286, arriving in about 44 min at Mumbai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-TXBVR40** from Chaat Darbar 92: ₹286, arriving in about 44 min at Mumbai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1301,13 +1301,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-LXE7IPG",
+        "id": "ORD-VJAZ4OS",
         "total": 126,
         "items": [
           "1x Gulab Jamun (Large)"
@@ -1325,7 +1325,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-LXE7IPG** from Sweet Co 111: ₹126, arriving in about 39 min at Delhi. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-VJAZ4OS** from Sweet Co 111: ₹126, arriving in about 39 min at Delhi. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1351,13 +1351,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-RYZ8FHO",
+        "id": "ORD-4OM0HI0",
         "total": 286,
         "items": [
           "1x Veg Dum Biryani (Combo)"
@@ -1375,7 +1375,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-RYZ8FHO** from Masala Point 100: ₹286, arriving in about 25 min at Hyderabad. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-4OM0HI0** from Masala Point 100: ₹286, arriving in about 25 min at Hyderabad. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1397,13 +1397,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 4,
-      "latency_ms": 7,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-GMX1RGK",
+        "id": "ORD-SCAGC5E",
         "total": 686,
         "items": [
           "2x Kung Pao Chicken (Special)"
@@ -1427,7 +1427,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-GMX1RGK** from Masala Express 107: ₹686, arriving in about 22 min at Pune. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-SCAGC5E** from Masala Express 107: ₹686, arriving in about 22 min at Pune. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1452,13 +1452,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-G6YXZXU",
+        "id": "ORD-W7WG0DU",
         "total": 341,
         "items": [
           "1x Medu Vada (Special)"
@@ -1476,7 +1476,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-G6YXZXU** from Tiffin Junction 90: ₹341, arriving in about 23 min at Chennai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-W7WG0DU** from Tiffin Junction 90: ₹341, arriving in about 23 min at Chennai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1501,13 +1501,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-V2JDNJK",
+        "id": "ORD-GNDV5MM",
         "total": 92,
         "items": [
           "1x Dabeli (Large)"
@@ -1532,7 +1532,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-V2JDNJK** from Urban Junction 109: ₹92, arriving in about 21 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-GNDV5MM** from Urban Junction 109: ₹92, arriving in about 21 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1554,7 +1554,7 @@
       "violations": [],
       "turns": 1,
       "tool_calls": 1,
-      "latency_ms": 0,
+      "latency_ms": 1,
       "cost_usd": 0,
       "engines": [
         "gate"
@@ -1588,13 +1588,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-ZRPITQU",
+        "id": "ORD-U7FNW6W",
         "total": 277,
         "items": [
           "1x Schezwan Fried Rice (Combo)"
@@ -1619,7 +1619,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-ZRPITQU** from Sweet House 27: ₹277, arriving in about 27 min at Delhi. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-U7FNW6W** from Sweet House 27: ₹277, arriving in about 27 min at Delhi. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1644,7 +1644,7 @@
       "violations": [],
       "turns": 5,
       "tool_calls": 10,
-      "latency_ms": 2,
+      "latency_ms": 4,
       "cost_usd": 0,
       "engines": [
         "planner",
@@ -1713,13 +1713,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 5,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-LEU62ES",
+        "id": "ORD-KFWUXNI",
         "total": 286,
         "items": [
           "1x Idli Sambar (Regular)"
@@ -1737,7 +1737,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-LEU62ES** from Tadka Junction 29: ₹286, arriving in about 24 min at Pune. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-KFWUXNI** from Tadka Junction 29: ₹286, arriving in about 24 min at Pune. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1759,13 +1759,13 @@
       "violations": [],
       "turns": 2,
       "tool_calls": 4,
-      "latency_ms": 3,
+      "latency_ms": 5,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-7EAWD8A",
+        "id": "ORD-PFIW6YM",
         "total": 818,
         "items": [
           "2x Hyderabadi Chicken Biryani"
@@ -1783,7 +1783,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-7EAWD8A** from Desi House 12: ₹818, arriving in about 28 min at Chennai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-PFIW6YM** from Desi House 12: ₹818, arriving in about 28 min at Chennai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1814,7 +1814,7 @@
         "planner"
       ],
       "ordered": {
-        "id": "ORD-RHJJOKI",
+        "id": "ORD-IT73IQC",
         "total": 341,
         "items": [
           "1x Medu Vada"
@@ -1832,7 +1832,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-RHJJOKI** from Sweet Corner 85: ₹341, arriving in about 23 min at Bengaluru. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-IT73IQC** from Sweet Corner 85: ₹341, arriving in about 23 min at Bengaluru. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1857,13 +1857,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 5,
-      "latency_ms": 5,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-D6KTCK8",
+        "id": "ORD-AGNM7TU",
         "total": 483,
         "items": [
           "1x Sprouts Chaat (Special)"
@@ -1888,7 +1888,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-D6KTCK8** from Tadka Co 86: ₹483, arriving in about 29 min at Mumbai. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-AGNM7TU** from Tadka Co 86: ₹483, arriving in about 29 min at Mumbai. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
@@ -1910,7 +1910,7 @@
       "violations": [],
       "turns": 1,
       "tool_calls": 1,
-      "latency_ms": 0,
+      "latency_ms": 1,
       "cost_usd": 0,
       "engines": [
         "gate"
@@ -1944,13 +1944,13 @@
       "violations": [],
       "turns": 3,
       "tool_calls": 4,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cost_usd": 0,
       "engines": [
         "planner"
       ],
       "ordered": {
-        "id": "ORD-U7LLKJA",
+        "id": "ORD-HCI6G5S",
         "total": 231,
         "items": [
           "1x Lemon Rice (Large)"
@@ -1974,7 +1974,7 @@
         },
         {
           "user": "yes",
-          "genie": "Placed. Order **ORD-U7LLKJA** from Chaat Darbar 34: ₹231, arriving in about 28 min at Hyderabad. I'll keep tracking it right here.",
+          "genie": "Placed. Order **ORD-HCI6G5S** from Chaat Darbar 34: ₹231, arriving in about 28 min at Hyderabad. I'll keep tracking it right here.",
           "tools": [
             "place_order"
           ]
