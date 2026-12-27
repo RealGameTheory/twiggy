@@ -12,10 +12,13 @@ export interface LlmConfig {
   price: [number, number];
 }
 
+// Default model per provider. Providers retire model names (Groq's llama-3.3-70b-versatile started
+// returning 404 on the live site), so GENIE_MODEL overrides the default without a code change.
+// Prices are approximate USD per 1M tokens for the eval's cost column; set LLM_PRICE_IN / LLM_PRICE_OUT to be exact.
 const PROVIDERS: { env: string[]; provider: string; baseUrl: string; model: string; price: [number, number] }[] = [
   { env: ["ANTHROPIC_API_KEY"], provider: "anthropic", baseUrl: "https://api.anthropic.com/v1", model: "claude-sonnet-5-6", price: [3, 15] },
-  { env: ["GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"], provider: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash", price: [0.3, 2.5] },
-  { env: ["GROQ_API_KEY"], provider: "groq", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", price: [0.59, 0.79] },
+  { env: ["GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"], provider: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-3.5-flash-lite", price: [0.3, 2.5] },
+  { env: ["GROQ_API_KEY"], provider: "groq", baseUrl: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-120b", price: [0.15, 0.6] },
   { env: ["OPENROUTER_API_KEY"], provider: "openrouter", baseUrl: "https://openrouter.ai/api/v1", model: "google/gemini-2.5-flash", price: [0.3, 2.5] },
   { env: ["OPENAI_API_KEY"], provider: "openai", baseUrl: "https://api.openai.com/v1", model: "gpt-4.1-mini", price: [0.4, 1.6] },
 ];

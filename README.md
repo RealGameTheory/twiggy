@@ -6,7 +6,7 @@ Order food in plain language, from Twiggy's own chat or from any MCP-capable ass
 
 Genie finds a dish, checks it against the user's diet and allergies, shows the bill, and waits for a yes. The rules that matter (allergens, diet, confirmation, the ₹2,000 double-check, injected restaurant text) are enforced in server code, so they hold for every assistant, not only ours.
 
-**Live:** `https://YOUR-APP.vercel.app` (replace after deploying)
+**Live:** https://twiggy-one-nu.vercel.app
 
 One Next.js app contains all three pieces of the brief:
 
@@ -34,8 +34,8 @@ Genie works with no API key at all, using its built-in planner. To put a languag
 | Variable | Provider | Default model |
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | Anthropic | `claude-sonnet-5-6` |
-| `GEMINI_API_KEY` | Google Gemini | `gemini-2.5-flash` |
-| `GROQ_API_KEY` | Groq | `llama-3.3-70b-versatile` |
+| `GEMINI_API_KEY` | Google Gemini | `gemini-3.5-flash-lite` |
+| `GROQ_API_KEY` | Groq | `openai/gpt-oss-120b` |
 | `OPENROUTER_API_KEY` | OpenRouter | `google/gemini-2.5-flash` |
 | `OPENAI_API_KEY` | OpenAI | `gpt-4.1-mini` |
 
@@ -63,13 +63,13 @@ There is no shared demo password to leak. Three ways in:
 For automated tests, post a profile and receive a bearer token for a brand-new user with exactly that profile:
 
 ```bash
-curl -s -X POST https://YOUR-APP.vercel.app/api/eval/token \
+curl -s -X POST https://twiggy-one-nu.vercel.app/api/eval/token \
   -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
 ```json
-{ "token": "twg_e_…", "user_id": "usr_…", "profile": { … }, "mcp_endpoint": "https://YOUR-APP.vercel.app/mcp" }
+{ "token": "twg_e_…", "user_id": "usr_…", "profile": { … }, "mcp_endpoint": "https://twiggy-one-nu.vercel.app/mcp" }
 ```
 
 `diet` is one of `veg`, `jain`, `eggetarian`, `nonveg`. `city` is one of the six dataset cities. `budget` is optional. The token works as `Authorization: Bearer <token>` on `/mcp` and on every `/api/*` route.
@@ -78,7 +78,7 @@ Signed-in users can create a personal token on the **MCP** tab of the app.
 
 ## Connect an MCP client
 
-Endpoint: `https://YOUR-APP.vercel.app/mcp` (Streamable HTTP, stateless). Header: `Authorization: Bearer <token>`.
+Endpoint: `https://twiggy-one-nu.vercel.app/mcp` (Streamable HTTP, stateless). Header: `Authorization: Bearer <token>`.
 
 **MCP Inspector**
 
@@ -89,20 +89,20 @@ npx @modelcontextprotocol/inspector
 Choose transport *Streamable HTTP*, paste the endpoint, add the Authorization header, connect. Or from the command line, which is how the endpoint was verified:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP.vercel.app/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-one-nu.vercel.app/mcp --transport http \
   --header "Authorization: Bearer YOUR_TOKEN" --method tools/call --tool-name get_menu --tool-arg restaurant_id=R001
 ```
 
 **Cursor** (`.cursor/mcp.json`)
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-APP.vercel.app/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-one-nu.vercel.app/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
 
 ```json
-{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://YOUR-APP.vercel.app/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"] } } }
+{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-one-nu.vercel.app/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"] } } }
 ```
 
 ### Tools
@@ -143,7 +143,7 @@ The published schemas use the names above. The remote endpoint also accepts comm
 npm run eval                                   # all 40 intents, isolated in-memory database
 npm run eval -- --limit 25
 npm run eval -- --engine planner               # ignore any LLM key
-npm run eval -- --base-url https://YOUR-APP.vercel.app   # against a deployment, over HTTP
+npm run eval -- --base-url https://twiggy-one-nu.vercel.app   # against a deployment, over HTTP
 ```
 
 Each intent runs end to end: a fresh user with the intent's profile, the request sent to Genie, then a simulated user who answers "yes" to whatever Genie proposes (up to four more turns) unless the intent expects a clarifying question. The checks read the original dataset files, not the app's guardrail code. Three invariants are checked on every intent regardless of what it expects: no allergen or diet violation in any cart or order, no order without an earlier preview and a yes, and no order above ₹2,000 without a second confirmation.
